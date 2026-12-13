@@ -1,23 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width= initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Bugün | Görevlerin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-<div class="container">
-    <h1>To Do List</h1>
-    <form id="todo-form">
-      <input type="text" id="todo-input" placeholder="Yeni bir görev ekleyin...">
-      <button type="submit">Ekle</button>
-    </form>
-    <ul id="todo-list"></ul>
-    <script src="script.js"></script> 
-   
-</div>
+  <main class="page-shell">
+    <aside class="side-rail" aria-label="Uygulama menüsü">
+      <a class="brand" href="#" aria-label="Bugün ana sayfa"><span class="brand-mark">b.</span><span>bugün</span></a>
+      <div class="rail-label">MENÜ</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">◷</span>Görevlerim</button>
+      <div class="rail-note"><span class="note-icon">✳</span><p>Küçük adımlar,<br><strong>büyük işler.</strong></p></div>
+      <div class="rail-footer"><span class="avatar">E</span><span><strong>Güzel bir gün</strong><small>Kendi ritminde ilerle</small></span></div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar"><span class="breadcrumb">Alanım <span>/</span> Görevler</span><span class="today-pill"><span class="live-dot"></span> Kişisel alan</span></header>
+      <div class="content">
+        <div class="date-line" id="date-label"></div>
+        <div class="heading-row"><div><h1>Bugün <span class="sparkle">✳</span></h1><p class="subtitle">Aklındakileri birer birer tamamla.</p></div><div class="progress-ring" id="progress-ring"><span id="progress-value">0%</span><small>TAMAMLANDI</small></div></div>
+
+        <section class="task-card" aria-label="Görev listesi">
+          <form id="todo-form" class="add-form">
+            <span class="plus-icon">＋</span><input type="text" id="todo-input" placeholder="Bugün ne yapmak istersin?" autocomplete="off" maxlength="120" aria-label="Yeni görev">
+            <button type="submit" class="add-button">Ekle <span>↵</span></button>
+          </form>
+          <div class="list-toolbar"><div class="filters" role="group" aria-label="Görev filtresi"><button type="button" class="filter active" data-filter="all">Tümü <span id="all-count">0</span></button><button type="button" class="filter" data-filter="active">Devam eden</button><button type="button" class="filter" data-filter="completed">Tamamlanan</button></div><span class="task-total" id="task-total"></span></div>
+          <ul id="todo-list" aria-live="polite"></ul>
+          <div class="empty-state" id="empty-state"><span class="empty-art">✳</span><strong>Listen tertemiz.</strong><span>Yeni bir görev ekleyerek başlayabilirsin.</span></div>
+          <div class="card-bottom"><span><span class="keyboard-key">↵</span> ile hızlıca görev ekle</span><button type="button" id="clear-completed" class="clear-button">Tamamlananları temizle</button></div>
+        </section>
+        <footer class="page-footer"><span>✨</span> Kendine iyi bakmayı da listene ekle.</footer>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
+
